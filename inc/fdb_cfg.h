@@ -35,7 +35,7 @@
 
 #if defined(CONFIG_FLASHDB_DEBUG_ENABLE)
 /* log print macro. default EF_PRINT macro is printf() */
-#if defined(_MSC_VER)
+#if defined(_MSC_VER) || (__GTEST == 1) /* #CUSTOM@NDRS host test: printf */
 #define FDB_PRINT           printf
 #else
 #define FDB_PRINT           LOG_INF
